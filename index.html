@@ -140,6 +140,8 @@ function step(dt){
 }
 function loop(t){let dt=Math.min((t-last)/16.67||1,2);last=t;if(active)step(dt);else if(roundTimer>0){roundTimer-=dt;if(roundTimer<=0){if(wins>=2||aiWins>=2){$('overlay').style.display='flex';$('overlay').innerHTML='<div class="panel"><h1>'+(wins>=2?'HARRY WINS THE MATCH! 🏆':'MANPREET WINS THE MATCH! 🏆')+'</h1><p>Final score: Harry '+wins+' — '+aiWins+' Manpreet</p><button class="big" id="again">PLAY AGAIN</button></div>';document.getElementById('again').onclick=startGame;}else{round++;resetRound()}}}draw();requestAnimationFrame(loop)}
 function startGame(){wins=0;aiWins=0;round=1;$('overlay').style.display='none';resetRound()}
+ $('play').addEventListener('click',startGame);
+$('start').addEventListener('click',startGame);
 document.querySelectorAll('[data-hold],[data-tap]').forEach(b=>{
   let hold=b.dataset.hold,tap=b.dataset.tap;
   let pressed=false;
