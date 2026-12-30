@@ -2,215 +2,156 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111827">
-<title>Harry vs Manpreet — Punjabi Fight Night</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>Harry vs Manpreet — 3D Fight Night</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}
-#app{height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;padding:10px;gap:8px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font-weight:900;letter-spacing:.06em;font-size:clamp(15px,3.8vw,22px)}.sub{font-size:10px;color:#b7c6d9;letter-spacing:.16em}
-#arenaWrap{position:relative;flex:1;min-height:180px;border:2px solid #34465e;border-radius:17px;overflow:hidden;background:#172b45;box-shadow:0 12px 40px #0008}
-canvas{width:100%;height:100%;display:block}
-.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;padding:5px 2px}
-.name{font-size:12px;font-weight:900;display:flex;justify-content:space-between;gap:4px}.bar{height:13px;background:#303b4b;border:1px solid #65748a;border-radius:99px;overflow:hidden;margin-top:4px}.fill{height:100%;width:100%;transition:width .15s;background:linear-gradient(90deg,#27d17f,#a6ed74)}#hp2{margin-left:auto;background:linear-gradient(90deg,#ff8ac4,#e34f91)}
-#versus{font-weight:1000;font-style:italic;color:#ffd56b;font-size:18px}
-#status{min-height:23px;text-align:center;font-weight:900;font-size:13px;color:#ffdf91;letter-spacing:.04em}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:env(safe-area-inset-bottom)}
-.pad{border:1px solid #34465e;background:#1a293c;border-radius:15px;padding:8px}
-.padtitle{font-size:10px;color:#a9bdd5;font-weight:900;letter-spacing:.12em;margin:0 0 7px 2px}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-button{border:0;color:white;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
-.key{height:49px;border-radius:12px;background:linear-gradient(180deg,#405775,#263a54);box-shadow:0 3px 0 #172538;font-size:18px}
-.key:active,.key.down{transform:translateY(2px);box-shadow:0 1px 0 #172538;background:#637fa3}
-.key.attack{background:linear-gradient(180deg,#d97736,#9d431e)}.key.special{background:linear-gradient(180deg,#9a65e8,#5634a0)}.key.block{background:linear-gradient(180deg,#258e91,#176164)}
-#start{background:linear-gradient(90deg,#f59e0b,#e45b36);border-radius:12px;padding:10px 16px;font-size:12px}
-#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#08111dcc;padding:20px}
-.panel{max-width:420px}.panel h1{font-size:clamp(25px,7vw,42px);line-height:1;margin:0 0 8px;text-shadow:0 4px #000}.panel p{color:#d5dfec;font-size:13px;line-height:1.5}.big{padding:13px 25px;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#e34e48);font-size:15px;box-shadow:0 4px 0 #78371e}
-.small{font-size:10px;color:#9fb0c5;margin-top:9px}
-@media(min-width:650px){#app{padding:14px}.key{height:55px}.pad{padding:10px}.controls{max-width:720px;width:100%;margin:auto}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#top{position:fixed;z-index:3;top:env(safe-area-inset-top,8px);left:0;right:0;padding:12px clamp(12px,3vw,34px) 0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;pointer-events:none}
+.fighterhud{min-width:0}.fightername{font-weight:1000;letter-spacing:.08em;font-size:clamp(11px,2.6vw,18px);text-shadow:0 2px 8px #000}.meter{height:13px;border:2px solid #d5dbe6;border-radius:20px;background:#101827d9;overflow:hidden;margin-top:5px;box-shadow:0 3px 12px #0009}.fill{height:100%;width:100%;background:linear-gradient(90deg,#e8b64c,#f8e6a2);transition:width .12s}.right .fightername{text-align:right}.right .fill{margin-left:auto;background:linear-gradient(90deg,#e94b85,#ffb1d0)}.right .meter{transform:scaleX(-1)}
+#centerhud{text-align:center;font-weight:1000;text-shadow:0 2px 8px #000}.round{font-size:clamp(9px,2vw,13px);letter-spacing:.16em;color:#f7d58b}.versus{font-style:italic;font-size:clamp(20px,4vw,34px);color:#ffe39a;line-height:1.1}
+#status{position:fixed;z-index:4;top:22%;left:0;right:0;text-align:center;font-size:clamp(24px,7vw,56px);font-weight:1000;letter-spacing:.08em;color:#fff0c2;text-shadow:0 4px 0 #6a321b,0 8px 25px #000;pointer-events:none;opacity:0;transition:opacity .2s}
+#energy{position:fixed;z-index:3;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,8px) + 65px);font-size:10px;letter-spacing:.12em;color:#d7e6ff;text-shadow:0 2px 5px #000;pointer-events:none}
+#bottom{position:fixed;z-index:4;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;justify-content:space-between;align-items:end;padding:0 clamp(12px,4vw,38px);pointer-events:none}
+.cluster{display:flex;align-items:end;gap:9px;pointer-events:auto}.move{width:clamp(54px,14vw,76px);height:clamp(54px,14vw,76px);border-radius:50%;border:1px solid #d6e4f377;background:linear-gradient(145deg,#354963d9,#101a2bdc);box-shadow:0 5px 22px #0008,inset 0 1px #ffffff33;color:#fff;font-size:25px;font-weight:900;touch-action:none}
+.actions{display:grid;grid-template-columns:repeat(2,clamp(55px,14vw,76px));gap:8px}.act{width:clamp(55px,14vw,76px);height:clamp(55px,14vw,76px);border-radius:50%;border:1px solid #ffffff55;background:linear-gradient(145deg,#a84d38eF,#4c1e26eF);box-shadow:0 5px 22px #0009,inset 0 1px #ffffff44;color:#fff;font-weight:1000;font-size:clamp(10px,2.5vw,13px);touch-action:none}.act.block{background:linear-gradient(145deg,#267f8aee,#123d53ee)}.act.special{background:linear-gradient(145deg,#9560dbee,#42236fee)}button:active,button.down{transform:scale(.94);filter:brightness(1.25)}
+#overlay{position:fixed;z-index:8;inset:0;background:radial-gradient(ellipse at center,#17243bdc,#050812f5);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.panel{max-width:520px}.eyebrow{font-size:11px;letter-spacing:.3em;color:#e9c77c;font-weight:900}.panel h1{font-size:clamp(36px,10vw,68px);line-height:.92;margin:14px 0;text-shadow:0 5px 0 #51291f,0 12px 35px #000}.panel p{color:#d4deec;line-height:1.55;font-size:14px}.start{border:0;border-radius:40px;padding:15px 34px;color:#20130c;font-weight:1000;font-size:15px;letter-spacing:.08em;background:linear-gradient(100deg,#f6d47c,#e77c45);box-shadow:0 5px 0 #71351f;touch-action:manipulation}.hint{font-size:11px;color:#a9b9d0;margin-top:14px}#restart{position:fixed;z-index:5;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 102px);border:1px solid #ffffff44;border-radius:20px;padding:7px 11px;background:#111c2bcc;color:#fff;font-size:10px;font-weight:900}
+@media(min-width:760px){#bottom{max-width:1100px;margin:auto}.actions{grid-template-columns:repeat(4,72px)}}
 </style>
 </head>
 <body>
-<div id="app">
-<header><div><div class="brand">PUNJABI FIGHT NIGHT</div><div class="sub">1 PLAYER • VS AI • ROUND-BASED</div></div><button id="start">RESTART ↻</button></header>
-<section class="hud">
- <div><div class="name"><span>🧔 HARRY</span><span id="hptxt">100</span></div><div class="bar"><div id="hp1" class="fill"></div></div></div>
- <div id="versus">VS</div>
- <div><div class="name"><span>MANPREET 👧</span><span id="hptxt2">100</span></div><div class="bar"><div id="hp2" class="fill"></div></div></div>
-</section>
-<div id="arenaWrap">
- <canvas id="game" width="900" height="500"></canvas>
- <div id="overlay"><div class="panel"><div style="font-size:38px">🥊 🪯 🥊</div><h1>HARRY<br><span style="color:#ffcb67">VS</span><br>MANPREET</h1><p>Harry is your fighter. Manpreet is controlled by AI. Land punches, kicks and special moves to win two rounds!</p><button class="big" id="play">START FIGHT</button><div class="small">Hold ◀ ▶ to move • Tap attacks to strike</div></div></div>
+<div id="game"></div>
+<div id="top">
+ <div class="fighterhud"><div class="fightername">HARRY</div><div class="meter"><div class="fill" id="hpHarry"></div></div></div>
+ <div id="centerhud"><div class="round" id="round">ROUND 1</div><div class="versus">VS</div></div>
+ <div class="fighterhud right"><div class="fightername">MANPREET</div><div class="meter"><div class="fill" id="hpManpreet"></div></div></div>
 </div>
-<div id="status">READY FOR THE AKHARA?</div>
-<div class="controls">
- <div class="pad"><div class="padtitle">PLAYER • HARRY</div><div class="keys">
-  <button class="key" data-hold="left">◀</button><button class="key" data-tap="jump">⬆</button><button class="key" data-hold="right">▶</button>
-  <button class="key attack" data-tap="punch">👊</button><button class="key attack" data-tap="kick">🦵</button><button class="key block" data-hold="block">🛡</button>
-  <button class="key special" style="grid-column:span 3" data-tap="special">⚡ BHANGRA POWER</button>
- </div></div>
- <div class="pad"><div class="padtitle">OPPONENT • MANPREET (AI)</div><div style="height:100%;min-height:155px;display:flex;align-items:center;justify-content:center;text-align:center;color:#b9c9dc;font-size:12px;line-height:1.6">🤖<br>AI fighter<br><span style="color:#ff9fc9">Adapts to your moves</span></div></div>
+<div id="energy">HARRY POWER <span id="power">0</span>%</div>
+<div id="status"></div>
+<button id="restart">RESTART ↻</button>
+<div id="bottom">
+ <div class="cluster"><button class="move" data-hold="left" aria-label="Move left">◀</button><button class="move" data-hold="right" aria-label="Move right">▶</button></div>
+ <div class="cluster actions">
+  <button class="act" data-tap="punch">PUNCH</button><button class="act" data-tap="kick">KICK</button>
+  <button class="act block" data-hold="block">BLOCK</button><button class="act special" data-tap="special">SPECIAL</button>
+ </div>
 </div>
-</div>
-<script>
-(()=>{
-const c=document.getElementById('game'),x=c.getContext('2d'),$=id=>document.getElementById(id);
-const W=900,H=500,ground=400;
-let keys={},active=false,round=1,wins=0,aiWins=0,roundTimer=0,shake=0,particles=[],last=0;
-const make=(name,side)=>({name,side,x:side===1?245:655,y:0,vy:0,hp:100,face:side===1?1:-1,act:'idle',timer:0,cool:0,block:false,energy:0,flash:0,walk:0,aiWait:35});
-let harry,manpreet;
-function resetRound(){harry=make('Harry',1);manpreet=make('Manpreet',2);particles=[];active=true;roundTimer=0;updateHud();$('status').textContent='ROUND '+round+' — FIGHT!';}
-function updateHud(){ $('hp1').style.width=harry.hp+'%';$('hp2').style.width=manpreet.hp+'%';$('hptxt').textContent=Math.ceil(harry.hp);$('hptxt2').textContent=Math.ceil(manpreet.hp);}
-function text(t,xx,yy,size,color='#fff'){x.font='900 '+size+'px system-ui';x.textAlign='center';x.fillStyle=color;x.fillText(t,xx,yy)}
-function drawBg(){
- let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#142b4a');g.addColorStop(.62,'#40536b');g.addColorStop(.63,'#c18c61');g.addColorStop(1,'#744a3c');x.fillStyle=g;x.fillRect(0,0,W,H);
- // festive Punjabi fair lights
- for(let i=0;i<9;i++){let xx=i*112+10;x.fillStyle='#17253b';x.fillRect(xx,115,78,175);x.fillStyle='#34445b';x.fillRect(xx+8,130,62,140);x.fillStyle='#f8c66a';x.fillRect(xx+12,142,54,5);x.fillRect(xx+12,252,54,4)}
- x.strokeStyle='#ffd17a';x.lineWidth=3;x.beginPath();x.moveTo(0,90);for(let i=0;i<=9;i++)x.lineTo(i*100,90+Math.sin(i*.8)*18);x.stroke();
- for(let i=0;i<10;i++){x.fillStyle=['#ffcc66','#f47c91','#91d6d0'][i%3];x.beginPath();x.arc(i*100+20,90+Math.sin(i*.8)*18,5,0,7);x.fill()}
- x.fillStyle='#5d4438';x.fillRect(0,ground,W,H-ground);x.fillStyle='#d8aa78';x.fillRect(0,ground,W,8);
- for(let i=0;i<10;i++){x.strokeStyle='#87624c';x.beginPath();x.moveTo(i*100,ground+8);x.lineTo(i*100-35,H);x.stroke()}
- text('PUNJAB AKHARA',450,55,20,'#ffdf9a');
+<div id="overlay"><div class="panel"><div class="eyebrow">PUNJABI FIGHT NIGHT • 3D ARENA</div><h1>HARRY<br><span style="color:#f4c66e">VS</span><br>MANPREET</h1><p>A cinematic 3D one-on-one fight. You control Harry. Manpreet is controlled by AI. First fighter to win two rounds takes the match.</p><button class="start" id="play">START FIGHT</button><div class="hint">Move with ◀ ▶ · Punch · Kick · Block · Special</div></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080e1a);scene.fog=new THREE.Fog(0x080e1a,13,32);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(0,5.4,13.8);camera.lookAt(0,1.55,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xaac9ff,0x34202b,2.1));
+const keyLight=new THREE.DirectionalLight(0xffd7a0,3.1);keyLight.position.set(-4,9,6);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);scene.add(keyLight);
+const rim=new THREE.PointLight(0x4d91ff,30,18);rim.position.set(4,5,-4);scene.add(rim);
+const pink=new THREE.PointLight(0xff397c,22,15);pink.position.set(-5,4,-3);scene.add(pink);
+const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const floorMat=mat(0x493b39,.9),gold=mat(0xc99a50,.4,.5);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,24),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.06;floor.receiveShadow=true;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.CylinderGeometry(6.7,6.7,.16,64),mat(0x8a6048));ring.position.y=.02;ring.receiveShadow=true;scene.add(ring);
+const inner=new THREE.Mesh(new THREE.CylinderGeometry(6.45,6.45,.05,64),mat(0x26384a));inner.position.y=.11;scene.add(inner);
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2;const p=new THREE.Mesh(new THREE.BoxGeometry(.12,.45,.12),gold);p.position.set(Math.cos(a)*6.6,.32,Math.sin(a)*6.6);scene.add(p)}
+// arena columns and warm lanterns
+for(let i=0;i<8;i++){let x=(i-3.5)*2.2;const col=new THREE.Mesh(new THREE.BoxGeometry(.22,4.2,.25),mat(0x27334a));col.position.set(x,2.1,-5.2);scene.add(col);const lamp=new THREE.PointLight(i%2?0xffb45c:0x5d9dff,9,5);lamp.position.set(x,3.7,-4.6);scene.add(lamp);const orb=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),mat(i%2?0xffbd68:0x6caeff,.3));orb.position.copy(lamp.position);scene.add(orb)}
+// distant skyline silhouettes
+for(let i=0;i<18;i++){let b=new THREE.Mesh(new THREE.BoxGeometry(.7+Math.random(),1.5+Math.random()*3,.5),mat(0x111c2d));b.position.set((Math.random()-.5)*24,0.7,-8-Math.random()*3);scene.add(b)}
+function limb(parent,geo,material,pos){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function fighter(isHarry){
+ const root=new THREE.Group();scene.add(root);
+ const skin=mat(isHarry?0x9a6245:0xb77a59),shirt=mat(isHarry?0xd69a32:0xb83f75),pants=mat(isHarry?0xd8d0bc:0x49365e),shoe=mat(0x211e24),dark=mat(0x211b20),turban=mat(0x233f91),cloth=mat(isHarry?0xf1d68c:0xf1b6d0);
+ const body=new THREE.Group();root.add(body);
+ limb(body,new THREE.CapsuleGeometry(.39,.65,5,10),shirt,[0,1.48,0]);
+ limb(body,new THREE.SphereGeometry(.31,20,16),skin,[0,2.18,0]);
+ // neck
+ limb(body,new THREE.CylinderGeometry(.12,.14,.2,12),skin,[0,1.98,0]);
+ // hair / turban
+ if(isHarry){limb(body,new THREE.SphereGeometry(.37,20,14),turban,[0,2.43,0]);limb(body,new THREE.BoxGeometry(.7,.12,.38),turban,[0,2.31,.02]);limb(body,new THREE.ConeGeometry(.18,.34,8),cloth,[0,2.73,0])}
+ else {limb(body,new THREE.SphereGeometry(.36,20,14),dark,[0,2.4,-.03]);const pony=limb(body,new THREE.CapsuleGeometry(.12,.55,4,8),dark,[.29,2.05,-.05]);pony.rotation.z=-.25}
+ // face features
+ const eyeMat=mat(0x17151a,.3),eye1=limb(body,new THREE.SphereGeometry(.035,8,8),eyeMat,[-.12,2.2,.29]);limb(body,new THREE.SphereGeometry(.035,8,8),eyeMat,[.12,2.2,.29]);
+ if(!isHarry){limb(body,new THREE.TorusGeometry(.07,.018,6,12),cloth,[.22,2.06,.27]).rotation.y=Math.PI/2}
+ // waist sash and belt
+ limb(body,new THREE.CylinderGeometry(.31,.31,.12,16),isHarry?gold:cloth,[0,1.08,0]);
+ // legs pivot
+ const legs=[];
+ for(const side of [-1,1]){const pivot=new THREE.Group();pivot.position.set(side*.19,1.12,0);body.add(pivot);limb(pivot,new THREE.CapsuleGeometry(.14,.62,4,8),pants,[0,-.43,0]);limb(pivot,new THREE.BoxGeometry(.28,.13,.48),shoe,[0,-.87,.08]);legs.push(pivot)}
+ // arms pivots
+ const arms=[];
+ for(const side of [-1,1]){const pivot=new THREE.Group();pivot.position.set(side*.42,1.78,0);body.add(pivot);limb(pivot,new THREE.CapsuleGeometry(.13,.55,4,8),shirt,[side*.03,-.35,0]);limb(pivot,new THREE.SphereGeometry(.14,12,10),skin,[side*.04,-.68,.03]);arms.push(pivot)}
+ // subtle sash on Manpreet
+ if(!isHarry){const sash=limb(body,new THREE.BoxGeometry(.12,.85,.08),cloth,[-.15,1.5,.25]);sash.rotation.z=-.35}
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.65,24),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.015;root.add(shadow);
+ return {root,body,arms,legs,isHarry,hp:100,energy:0,cool:0,act:'idle',anim:0,block:false,face:isHarry?1:-1,flash:0,walk:0};
 }
-function drawF(f){
- if(!f)return;let bob=f.y===0?Math.sin(f.walk)*3:0,py=ground-f.y+bob;
- x.save();x.translate(f.x,py);x.scale(f.face,1);
- x.fillStyle='#18202b88';x.beginPath();x.ellipse(0,0,43,10,0,0,7);x.fill();
- let skin='#a96d48',shirt=f.side===1?'#e6a83f':'#dc6a9e',pants=f.side===1?'#eee5d1':'#59477f';
- // legs and shoes
- x.fillStyle=pants;x.fillRect(-20,-62,16,48);x.fillRect(6,-62,16,48);
- x.fillStyle='#f3e9d9';x.fillRect(-25,-17,24,8);x.fillRect(5,-17,26,8);
- // body
- x.fillStyle=f.flash>0?'#fff':shirt;x.beginPath();x.moveTo(-24,-122);x.lineTo(23,-122);x.lineTo(29,-60);x.lineTo(-27,-60);x.closePath();x.fill();
- // sash
- if(f.side===2){x.strokeStyle='#f4b6d0';x.lineWidth=5;x.beginPath();x.moveTo(-15,-115);x.lineTo(18,-70);x.stroke()}
- // arms
- x.lineCap='round';x.lineWidth=15;x.strokeStyle=skin;x.beginPath();x.moveTo(-18,-111);x.lineTo(-30,-85);x.lineTo(-23,-73);x.stroke();
- x.beginPath();x.moveTo(18,-111);
- if(f.act==='punch'&&f.timer>0)x.lineTo(61,-91);else if(f.block)x.lineTo(25,-135);else x.lineTo(29,-84);x.stroke();
- // head
- x.fillStyle=skin;x.beginPath();x.arc(0,-143,21,0,7);x.fill();
- if(f.side===1){x.fillStyle='#233f91';x.beginPath();x.ellipse(0,-158,26,12,0,Math.PI,Math.PI*2);x.fill();x.fillRect(-24,-160,48,9);x.fillStyle='#f2c85e';x.fillRect(-3,-166,7,15)}
- else{x.fillStyle='#211a25';x.beginPath();x.arc(0,-151,22,Math.PI,Math.PI*2);x.fill();x.strokeStyle='#241823';x.lineWidth=6;x.beginPath();x.moveTo(18,-149);x.quadraticCurveTo(37,-132,26,-103);x.stroke();x.fillStyle='#f6c3d9';x.beginPath();x.arc(0,-119,4,0,7);x.fill()}
- // face
- x.fillStyle='#251c1a';x.fillRect(8,-147,4,3);x.strokeStyle='#633d2d';x.lineWidth=2;x.beginPath();x.arc(9,-136,6,.1,1.7);x.stroke();
- if(f.act==='kick'&&f.timer>0){x.strokeStyle=skin;x.lineWidth=16;x.beginPath();x.moveTo(12,-60);x.lineTo(66,-42);x.stroke();x.fillStyle='#f4e9d7';x.fillRect(58,-49,20,12)}
- if(f.block){x.strokeStyle='#80e8ee';x.lineWidth=3;x.beginPath();x.arc(10,-104,45,-1.2,1.2);x.stroke()}
- x.restore();
-}
-function burst(xx,yy,color){for(let i=0;i<12;i++)particles.push({x:xx,y:yy,vx:(Math.random()-.5)*9,vy:(Math.random()-.5)*9,life:22,color})}
-function draw(){drawBg();drawF(harry);drawF(manpreet);
- particles.forEach(p=>{x.globalAlpha=p.life/22;x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();x.globalAlpha=1});
- if(!active&&roundTimer===0){text('FIGHT!',450,180,46,'#ffe08a')}
-}
+let harry=fighter(true),manpreet=fighter(false);harry.root.position.set(-2.3,0,0);manpreet.root.position.set(2.3,0,0);manpreet.root.rotation.y=Math.PI;
+let active=false,round=1,hw=0,mw=0,roundPause=0,keys={left:false,right:false,block:false},last=performance.now(),aiClock=.5;
+const $=id=>document.getElementById(id);
+function hud(){$('hpHarry').style.width=harry.hp+'%';$('hpManpreet').style.width=manpreet.hp+'%';$('power').textContent=Math.floor(harry.energy);$('round').textContent='ROUND '+round}
+function message(s){$('status').textContent=s;$('status').style.opacity=1;setTimeout(()=>$('status').style.opacity=0,950)}
+function resetF(f,x){f.root.position.set(x,0,0);f.hp=100;f.energy=0;f.cool=0;f.anim=0;f.act='idle';f.block=false;f.flash=0;f.root.rotation.y=f.isHarry?0:Math.PI}
+function beginRound(){resetF(harry,-2.3);resetF(manpreet,2.3);active=true;roundPause=0;hud();message('ROUND '+round+' • FIGHT!')}
+function start(){hw=0;mw=0;round=1;$('overlay').style.display='none';beginRound()}
 function hit(att,def,type){
  if(!active||att.cool>0||att.hp<=0)return;
- att.act=type;att.timer=type==='punch'?13:type==='kick'?20:27;att.cool=type==='punch'?23:type==='kick'?34:65;
- if(type==='special'){if(att.energy<100){att.act='idle';att.timer=0;return}att.energy=0}
- let dist=Math.abs(att.x-def.x);
- if(dist<=(type==='special'?220:type==='kick'?165:145)&&Math.abs(att.y-def.y)<95){
-  let damage=type==='punch'?8:type==='kick'?13:25;if(def.block)damage=type==='special'?8:2;
-  def.hp=Math.max(0,def.hp-damage);def.flash=8;def.x+=att.face*(type==='special'?38:15);shake=9;burst(def.x,ground-def.y-100,type==='special'?'#b88cff':'#ffe29b');att.energy=Math.min(100,att.energy+(type==='special'?0:damage*2));updateHud();
+ if(type==='special'&&att.energy<100)return;
+ att.act=type;att.anim=type==='punch'?.34:type==='kick'?.48:.62;att.cool=type==='punch'?.48:type==='kick'?.72:1.15;
+ if(type==='special')att.energy=0;
+ const dist=Math.abs(att.root.position.x-def.root.position.x);
+ if(dist<(type==='special'?3.25:type==='kick'?2.55:2.2)){
+  let dmg=type==='punch'?8:type==='kick'?13:25;if(def.block)dmg=type==='special'?8:2;
+  def.hp=Math.max(0,def.hp-dmg);def.flash=.18;def.root.position.x+=att.isHarry? .16:-.16;att.energy=Math.min(100,att.energy+(type==='special'?0:dmg*2));hud();
+  // impact spark
+  const spark=new THREE.PointLight(type==='special'?0xb77bff:0xffd18a,24,3);spark.position.set(def.root.position.x,1.7,.6);scene.add(spark);setTimeout(()=>scene.remove(spark),100);
+  camera.position.x+=(att.isHarry?-.09:.09);
  }
 }
 function ai(dt){
  if(!active)return;
-
- let d=harry.x-manpreet.x;
- let dist=Math.abs(d);
-
- manpreet.face=d>0?1:-1;
- manpreet.aiWait-=dt;
-
- // Same movement speed as Harry
- if(dist>115){
-  manpreet.x+=Math.sign(d)*4.1*dt;
-  manpreet.walk+=.12*dt;
-  manpreet.block=false;
+ const d=harry.root.position.x-manpreet.root.position.x,dist=Math.abs(d);manpreet.face=d>0?1:-1;
+ manpreet.root.rotation.y=manpreet.face===1?Math.PI:0;
+ aiClock-=dt;
+ if(dist>1.85){manpreet.root.position.x+=Math.sign(d)*2.15*dt;manpreet.walk+=dt*7;manpreet.block=false}
+ else if(aiClock<=0){
+  const r=Math.random();
+  if(harry.act!=='idle'&&r<.45){manpreet.block=true;aiClock=.45}
+  else {manpreet.block=false;hit(manpreet,harry,r<.48?'punch':r<.85?'kick':(manpreet.energy>=100?'special':'punch'));aiClock=.55+Math.random()*.3}
  }
-
- // Same jump power
- if(harry.y>40 && manpreet.y===0 && Math.random()<.025*dt){
-  manpreet.vy=13;
- }
-
- // AI chooses the same attacks Harry can use
- if(manpreet.aiWait<=0){
-  let r=Math.random();
-
-  if(harry.act==='punch'||harry.act==='kick'){
-   manpreet.block=r<.5;
-   manpreet.aiWait=20;
-  }
-  else if(r<.4){
-   hit(manpreet,harry,'punch');
-   manpreet.aiWait=23;
-  }
-  else if(r<.75){
-   hit(manpreet,harry,'kick');
-   manpreet.aiWait=34;
-  }
-  else{
-   manpreet.block=true;
-   manpreet.aiWait=20;
-  }
- }
-
- // Same special attack requirement
- if(manpreet.energy>=100 && dist<220){
-  hit(manpreet,harry,'special');
- }
+ if(manpreet.energy>=100&&dist<3.2&&aiClock<.2){hit(manpreet,harry,'special');aiClock=1}
 }
-function step(dt){
+function animateF(f,dt){
+ f.cool=Math.max(0,f.cool-dt);f.anim=Math.max(0,f.anim-dt);f.flash=Math.max(0,f.flash-dt);
+ if(f.anim===0&&f.act!=='idle')f.act='idle';
+ const moving=f.isHarry?(keys.left||keys.right):Math.abs(harry.root.position.x-manpreet.root.position.x)>1.9;
+ f.body.position.y=moving?Math.abs(Math.sin(performance.now()*.012))*0.06:0;
+ f.legs[0].rotation.x=moving?Math.sin(performance.now()*.012)*.55:0;f.legs[1].rotation.x=moving?-Math.sin(performance.now()*.012)*.55:0;
+ f.arms.forEach((a,i)=>{a.rotation.x=0;a.rotation.z=(i===0?-.12:.12);});
+ if(f.block){f.arms[0].rotation.z=-.85;f.arms[1].rotation.z=.85;f.arms[0].rotation.x=-.4;f.arms[1].rotation.x=-.4}
+ else if(f.act==='punch'&&f.anim>0){f.arms[1].rotation.x=-1.5*(f.anim/.34);f.arms[1].rotation.z=-.3}
+ else if(f.act==='kick'&&f.anim>0){f.legs[1].rotation.x=-1.35*(f.anim/.48)}
+ else if(f.act==='special'&&f.anim>0){f.arms[0].rotation.x=-1.2;f.arms[1].rotation.x=-1.2;f.body.rotation.y=Math.sin(performance.now()*.03)*.12}
+ f.body.rotation.y+=(f.flash>0?Math.sin(performance.now()*.1)*.06:0);
+}
+function update(dt){
  if(!active)return;
- harry.face=harry.x<manpreet.x?1:-1;
- if(keys.left)harry.x-=4.1*dt;if(keys.right)harry.x+=4.1*dt;
- if(keys.jump&&harry.y===0){harry.vy=13;keys.jump=false}
- [harry,manpreet].forEach(f=>{f.y=Math.max(0,f.y+f.vy*dt);f.vy-=.62*dt;if(f.y===0)f.vy=0;f.cool=Math.max(0,f.cool-dt);f.timer=Math.max(0,f.timer-dt);f.flash=Math.max(0,f.flash-dt);if(!f.timer&&f.act!=='idle')f.act='idle';if(f.side===1)f.block=!!keys.block;});
- harry.x=Math.max(45,Math.min(855,harry.x));ai(dt);
- particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});
- if(harry.hp<=0||manpreet.hp<=0){active=false;roundTimer=115;let won=manpreet.hp<=0; if(won)wins++;else aiWins++;$('status').textContent=won?'HARRY WINS THIS ROUND! 🎉':'MANPREET WINS THIS ROUND! 💗';}
+ if(keys.left)harry.root.position.x-=2.15*dt;if(keys.right)harry.root.position.x+=2.15*dt;
+ harry.root.position.x=THREE.MathUtils.clamp(harry.root.position.x,-5.5,5.5);
+ manpreet.root.position.x=THREE.MathUtils.clamp(manpreet.root.position.x,-5.5,5.5);
+ harry.face=harry.root.position.x<manpreet.root.position.x?1:-1;harry.root.rotation.y=harry.face===1?0:Math.PI;
+ harry.block=keys.block;ai(dt);animateF(harry,dt);animateF(manpreet,dt);
+ if(harry.hp<=0||manpreet.hp<=0){active=false;roundPause=2.1;if(manpreet.hp<=0){hw++;message('HARRY TAKES THE ROUND!')}else{mw++;message('MANPREET TAKES THE ROUND!')}}
+ hud();
 }
-function loop(t){let dt=Math.min((t-last)/16.67||1,2);last=t;if(active)step(dt);else if(roundTimer>0){roundTimer-=dt;if(roundTimer<=0){if(wins>=2||aiWins>=2){$('overlay').style.display='flex';$('overlay').innerHTML='<div class="panel"><h1>'+(wins>=2?'HARRY WINS THE MATCH! 🏆':'MANPREET WINS THE MATCH! 🏆')+'</h1><p>Final score: Harry '+wins+' — '+aiWins+' Manpreet</p><button class="big" id="again">PLAY AGAIN</button></div>';document.getElementById('again').onclick=startGame;}else{round++;resetRound()}}}draw();requestAnimationFrame(loop)}
-function startGame(){wins=0;aiWins=0;round=1;$('overlay').style.display='none';resetRound()}
- $('play').addEventListener('click',startGame);
-$('start').addEventListener('click',startGame);
-document.querySelectorAll('[data-hold],[data-tap]').forEach(b=>{
-  let hold=b.dataset.hold,tap=b.dataset.tap;
-  let pressed=false;
-
-  const down=e=>{
-    if(pressed)return;
-    pressed=true;
-    if(e.cancelable)e.preventDefault();
-    b.classList.add('down');
-    if(hold)keys[hold]=true;
-    if(tap){
-      if(tap==='jump')keys.jump=true;
-      else hit(harry,manpreet,tap);
-    }
-  };
-
-  const up=e=>{
-    if(!pressed)return;
-    if(e.cancelable)e.preventDefault();
-    pressed=false;
-    b.classList.remove('down');
-    if(hold)keys[hold]=false;
-  };
-
-  b.addEventListener('pointerdown',down);
-  b.addEventListener('pointerup',up);
-  b.addEventListener('pointercancel',up);
-  b.addEventListener('pointerleave',up);
-  b.addEventListener('touchstart',down,{passive:false});
-  b.addEventListener('touchend',up,{passive:false});
-  b.addEventListener('touchcancel',up,{passive:false});
-});
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();if(k==='arrowleft')keys.left=true;if(k==='arrowright')keys.right=true;if(k==='arrowup')keys.jump=true;if(k==='a')hit(harry,'punch');if(k==='s')hit(harry,'kick');if(k==='d')keys.block=true;if(k==='f')hit(harry,'special')});
-window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft')keys.left=false;if(k==='arrowright')keys.right=false;if(k==='d')keys.block=false});
-draw();requestAnimationFrame(loop);
-})();
+function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;update(dt);if(!active&&roundPause>0){roundPause-=dt;if(roundPause<=0){if(hw>=2||mw>=2){$('overlay').style.display='flex';$('overlay').innerHTML=`<div class="panel"><div class="eyebrow">MATCH COMPLETE</div><h1>${hw>=2?'HARRY WINS':'MANPREET WINS'}</h1><p>Final score: Harry ${hw} — ${mw} Manpreet</p><button class="start" id="again">FIGHT AGAIN</button></div>`;$('again').onclick=start}else{round++;beginRound()}}}
+ renderer.render(scene,camera);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function bindButtons(){document.querySelectorAll('[data-hold],[data-tap]').forEach(b=>{const hold=b.dataset.hold,tap=b.dataset.tap;let pressed=false;const down=e=>{if(pressed)return;pressed=true;e.preventDefault();b.classList.add('down');if(hold)keys[hold]=true;if(tap)hit(harry,manpreet,tap)};const up=e=>{if(!pressed)return;e.preventDefault();pressed=false;b.classList.remove('down');if(hold)keys[hold]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)})}
+bindButtons();$('play').onclick=start;$('restart').onclick=start;
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')keys.left=true;if(e.key==='ArrowRight')keys.right=true;if(e.key==='d')keys.block=true;if(e.key==='a')hit(harry,manpreet,'punch');if(e.key==='s')hit(harry,manpreet,'kick');if(e.key==='f')hit(harry,manpreet,'special')});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;if(e.key==='d')keys.block=false});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
 </script>
-</body></html>
+</body>
+</html>
