@@ -109,7 +109,7 @@ function hit(att,def,type){
  att.act=type;att.timer=type==='punch'?13:type==='kick'?20:27;att.cool=type==='punch'?23:type==='kick'?34:65;
  if(type==='special'){if(att.energy<100){att.act='idle';att.timer=0;return}att.energy=0}
  let dist=Math.abs(att.x-def.x);
- if(dist<=(type==='special'?185:type==='kick'?115:98)&&Math.abs(att.y-def.y)<95){
+ if(dist<=(type==='special'?220:type==='kick'?165:145)&&Math.abs(att.y-def.y)<95){
   let damage=type==='punch'?8:type==='kick'?13:25;if(def.block)damage=type==='special'?8:2;
   def.hp=Math.max(0,def.hp-damage);def.flash=8;def.x+=att.face*(type==='special'?38:15);shake=9;burst(def.x,ground-def.y-100,type==='special'?'#b88cff':'#ffe29b');att.energy=Math.min(100,att.energy+(type==='special'?0:damage*2));updateHud();
  }
