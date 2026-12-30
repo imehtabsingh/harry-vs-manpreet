@@ -140,12 +140,37 @@ function step(dt){
 }
 function loop(t){let dt=Math.min((t-last)/16.67||1,2);last=t;if(active)step(dt);else if(roundTimer>0){roundTimer-=dt;if(roundTimer<=0){if(wins>=2||aiWins>=2){$('overlay').style.display='flex';$('overlay').innerHTML='<div class="panel"><h1>'+(wins>=2?'HARRY WINS THE MATCH! 🏆':'MANPREET WINS THE MATCH! 🏆')+'</h1><p>Final score: Harry '+wins+' — '+aiWins+' Manpreet</p><button class="big" id="again">PLAY AGAIN</button></div>';document.getElementById('again').onclick=startGame;}else{round++;resetRound()}}}draw();requestAnimationFrame(loop)}
 function startGame(){wins=0;aiWins=0;round=1;$('overlay').style.display='none';resetRound()}
-$('play').onclick=startGame;$('start').onclick=startGame;
 document.querySelectorAll('[data-hold],[data-tap]').forEach(b=>{
- let hold=b.dataset.hold,tap=b.dataset.tap;
- const down=e=>{e.preventDefault();b.classList.add('down');if(hold)keys[hold]=true;if(tap){if(tap==='jump')keys.jump=true;else hit(harry,tap)}};
- const up=e=>{e.preventDefault();b.classList.remove('down');if(hold)keys[hold]=false};
- b.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,up));
+  let hold=b.dataset.hold,tap=b.dataset.tap;
+  let pressed=false;
+
+  const down=e=>{
+    if(pressed)return;
+    pressed=true;
+    if(e.cancelable)e.preventDefault();
+    b.classList.add('down');
+    if(hold)keys[hold]=true;
+    if(tap){
+      if(tap==='jump')keys.jump=true;
+      else hit(harry,manpreet,tap);
+    }
+  };
+
+  const up=e=>{
+    if(!pressed)return;
+    if(e.cancelable)e.preventDefault();
+    pressed=false;
+    b.classList.remove('down');
+    if(hold)keys[hold]=false;
+  };
+
+  b.addEventListener('pointerdown',down);
+  b.addEventListener('pointerup',up);
+  b.addEventListener('pointercancel',up);
+  b.addEventListener('pointerleave',up);
+  b.addEventListener('touchstart',down,{passive:false});
+  b.addEventListener('touchend',up,{passive:false});
+  b.addEventListener('touchcancel',up,{passive:false});
 });
 window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' '].includes(k))e.preventDefault();if(k==='arrowleft')keys.left=true;if(k==='arrowright')keys.right=true;if(k==='arrowup')keys.jump=true;if(k==='a')hit(harry,'punch');if(k==='s')hit(harry,'kick');if(k==='d')keys.block=true;if(k==='f')hit(harry,'special')});
 window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='arrowleft')keys.left=false;if(k==='arrowright')keys.right=false;if(k==='d')keys.block=false});
