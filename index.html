@@ -115,18 +115,52 @@ function hit(att,def,type){
  }
 }
 function ai(dt){
- if(!active)return;let d=harry.x-manpreet.x,dist=Math.abs(d);manpreet.face=d>0?1:-1;
+ if(!active)return;
+
+ let d=harry.x-manpreet.x;
+ let dist=Math.abs(d);
+
+ manpreet.face=d>0?1:-1;
  manpreet.aiWait-=dt;
- if(dist>105){manpreet.x+=Math.sign(d)*Math.min(2.5,dist-90)*.055*dt;manpreet.walk+=.12*dt;manpreet.block=false}
- else if(manpreet.aiWait<=0){
-  let r=Math.random();
-  if(harry.act==='punch'||harry.act==='kick'){manpreet.block=r<.58;manpreet.aiWait=15+Math.random()*15}
-  else if(r<.43)hit(manpreet,harry,'punch');
-  else if(r<.78)hit(manpreet,harry,'kick');
-  else {manpreet.block=true;manpreet.aiWait=22}
+
+ // Same movement speed as Harry
+ if(dist>115){
+  manpreet.x+=Math.sign(d)*4.1*dt;
+  manpreet.walk+=.12*dt;
+  manpreet.block=false;
  }
- if(manpreet.hp<55&&manpreet.energy>=70&&dist<180)hit(manpreet,harry,'special');
- if(manpreet.hp>0&&harry.hp>0&&dist<110&&Math.random()<.003*dt)manpreet.block=true;
+
+ // Same jump power
+ if(harry.y>40 && manpreet.y===0 && Math.random()<.025*dt){
+  manpreet.vy=13;
+ }
+
+ // AI chooses the same attacks Harry can use
+ if(manpreet.aiWait<=0){
+  let r=Math.random();
+
+  if(harry.act==='punch'||harry.act==='kick'){
+   manpreet.block=r<.5;
+   manpreet.aiWait=20;
+  }
+  else if(r<.4){
+   hit(manpreet,harry,'punch');
+   manpreet.aiWait=23;
+  }
+  else if(r<.75){
+   hit(manpreet,harry,'kick');
+   manpreet.aiWait=34;
+  }
+  else{
+   manpreet.block=true;
+   manpreet.aiWait=20;
+  }
+ }
+
+ // Same special attack requirement
+ if(manpreet.energy>=100 && dist<220){
+  hit(manpreet,harry,'special');
+ }
 }
 function step(dt){
  if(!active)return;
